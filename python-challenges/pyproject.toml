@@ -1,0 +1,119 @@
+[tool.poetry]
+name = "python-challenges"
+version = "0.1.0"
+description = "Advanced Python programming challenges for data science, ML, and web development"
+authors = ["Developer <dev@example.com>"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+# Data Science Core
+numpy = "^1.24.0"
+pandas = "^2.0.0"
+scipy = "^1.10.0"
+matplotlib = "^3.7.0"
+seaborn = "^0.12.0"
+plotly = "^5.14.0"
+jupyter = "^1.0.0"
+jupyterlab = "^4.0.0"
+ipywidgets = "^8.0.0"
+
+# Machine Learning
+scikit-learn = "^1.3.0"
+tensorflow = "^2.13.0"
+torch = "^2.0.0"
+torchvision = "^0.15.0"
+xgboost = "^1.7.0"
+lightgbm = "^4.0.0"
+optuna = "^3.2.0"
+
+# Deep Learning Extras
+transformers = "^4.30.0"
+datasets = "^2.13.0"
+accelerate = "^0.20.0"
+
+# NLP
+nltk = "^3.8.0"
+spacy = "^3.6.0"
+textblob = "^0.17.0"
+
+# Computer Vision
+opencv-python = "^4.8.0"
+pillow = "^10.0.0"
+imageio = "^2.31.0"
+
+# Web Development
+fastapi = "^0.101.0"
+uvicorn = {extras = ["standard"], version = "^0.23.0"}
+django = "^4.2.0"
+flask = "^2.3.0"
+streamlit = "^1.25.0"
+dash = "^2.11.0"
+
+# Web Scraping
+scrapy = "^2.9.0"
+beautifulsoup4 = "^4.12.0"
+selenium = "^4.10.0"
+requests = "^2.31.0"
+aiohttp = "^3.8.0"
+
+# Database
+sqlalchemy = "^2.0.0"
+psycopg2-binary = "^2.9.0"
+pymongo = "^4.4.0"
+redis = "^4.6.0"
+
+# Performance & Parallelization
+numba = "^0.57.0"
+dask = {extras = ["complete"], version = "^2023.6.0"}
+ray = {extras = ["default"], version = "^2.5.0"}
+multiprocessing-logging = "^0.3.0"
+
+# Testing & Quality
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-asyncio = "^0.21.0"
+black = "^23.7.0"
+isort = "^5.12.0"
+flake8 = "^6.0.0"
+mypy = "^1.4.0"
+
+# Utilities
+python-dotenv = "^1.0.0"
+click = "^8.1.0"
+rich = "^13.4.0"
+tqdm = "^4.65.0"
+joblib = "^1.3.0"
+
+[tool.poetry.group.dev.dependencies]
+ipykernel = "^6.24.0"
+notebook = "^7.0.0"
+pre-commit = "^3.3.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "--cov=src --cov-report=html --cov-report=term-missing"

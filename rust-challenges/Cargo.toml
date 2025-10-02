@@ -1,0 +1,88 @@
+[package]
+name = "rust-challenges"
+version = "0.1.0"
+edition = "2021"
+authors = ["Rust Learner <learner@example.com>"]
+description = "Advanced Rust programming challenges and examples"
+license = "MIT"
+default-run = "main"
+
+# Optimizations for different profiles
+[profile.dev]
+opt-level = 0
+debug = true
+split-debuginfo = "unpacked"
+debug-assertions = true
+overflow-checks = true
+lto = false
+panic = "unwind"
+
+[profile.release]
+opt-level = 3
+debug = false
+strip = true
+debug-assertions = false
+overflow-checks = false
+lto = true
+panic = "abort"
+codegen-units = 1
+
+[profile.bench]
+inherits = "release"
+debug = true
+
+# Dependencies for advanced Rust learning
+[dependencies]
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Utility crates
+itertools = "0.12"
+
+# Random
+rand = "0.8"
+
+# CLI and argument parsing  
+clap = { version = "4.4", features = ["derive"] }
+
+# Logging
+log = "0.4"
+
+[dev-dependencies]
+# Testing frameworks
+pretty_assertions = "1.4"
+
+# Examples and bins
+[[example]]
+name = "ownership_basics"
+path = "examples/ownership_basics.rs"
+
+[[example]]
+name = "concurrency_demo"
+path = "examples/concurrency_demo.rs"
+
+[[example]]
+name = "data_structures"
+path = "examples/data_structures.rs"
+
+# Multiple binary targets for different challenges
+[[bin]]
+name = "main"
+path = "src/bin/rust-challenges.rs"
+
+[[bin]]
+name = "ownership-demo"
+path = "src/bin/ownership_demo.rs"
+
+[[bin]]
+name = "concurrency-patterns"
+path = "src/bin/concurrency_patterns.rs"
+
+[[bin]]
+name = "algorithm-challenges"
+path = "src/bin/algorithm_challenges.rs"
+
+[[bin]]
+name = "performance-optimizer"
+path = "src/bin/performance_optimizer.rs"
